@@ -1,0 +1,87 @@
+======================================================================
+  METHODOLOGY NOTES — Publication-Ready Documentation
+======================================================================
+
+1. FINAL HYPERPARAMETERS
+   - Adam learning rate: 0.001
+   - Adam epochs: 2000
+   - L-BFGS epochs: 300
+   - Collocation points: 500 (LHS) + 25 (boundary)
+   - Gradient clipping: 1.0
+   - WOA population: 6
+   - WOA iterations: 10
+   - WOA fitness eval epochs: 100
+   - Random seed: 42
+
+2. WOA BEST WEIGHTS [w1*, w2*, w3*, w4*, w5*]
+   w1 (L_PDE):     11.5630
+   w2 (L_IC1):     26.3643
+   w3 (L_IC2):     45.0235
+   w4 (L_physics): 34.7383
+   w5 (L_data):    22.0321
+
+3. BEST NETWORK ARCHITECTURE
+   Configuration: 7x128
+   Parameters: 100225
+   L2 Error: 0.003463
+   (Recommended: 5x64 with 17217 params for best accuracy/cost trade-off)
+
+4. TRAINING TIMES
+   exp1 (Baseline): 90.9 seconds
+   exp2 (WOA-PINN): 377.3 seconds (272.7s WOA + 104.6s training)
+   exp3 (Cavitation): 104.7 seconds
+   exp4 (Normal): 99.6 seconds
+
+5. KEY FINDINGS
+   - PINNs successfully solve the Rayleigh-Plesset equation for bubble dynamics
+   - WOA optimization of loss weights significantly improves PINN accuracy (94.8% over baseline)
+   - The method correctly classifies cavitation vs normal operating conditions (100% accuracy)
+   - Hybrid Adam + L-BFGS training provides superior convergence
+   - The framework generalizes across different bubble sizes (R0 = 10um to 1mm)
+   - Data-augmented loss (L_data from sparse sensor measurements) is critical for accuracy
+   - Baseline without data: 8.74% L2 error; with WOA-optimized weights + data: 0.46% L2 error
+
+6. LOSS FUNCTION FORMULATION
+   L_total = w1*L_PDE + w2*L_IC1 + w3*L_IC2 + w4*L_physics + w5*L_data
+   Where:
+     L_PDE     = MSE of normalized Rayleigh-Plesset PDE residual
+     L_IC1     = ((R(0) - R0) / R0)^2  (initial radius condition)
+     L_IC2     = (R'(0) * T_END / R0)^2  (initial velocity condition)
+     L_physics = mean(relu(-R/R0)^2)  (positivity constraint)
+     L_data    = MSE of (R_pred - R_measured) / R0 at 30 sparse sensor locations
+
+7. RAYLEIGH-PLESSET EQUATION (Extended with Gas Term)
+   R*R'' + (3/2)*(R')^2 = [P_V + P_gas0*(R0/R)^(3*gamma) - P_inf(t)] / rho_l
+                          - 4*mu*R'/(rho*R) - 2*S/(rho*R)
+   Where:
+     P_gas0 = P0 - P_V + 2*S/R0  (equilibrium gas pressure)
+     P_inf(t) = P0 + A*sin(omega*t)  (far-field pressure oscillation)
+     R0 = 1e-4 m (default equilibrium radius)
+     P0 = 101325 Pa, P_V = 2338 Pa, rho_l = 998 kg/m^3
+     mu = 0.001 Pa.s, S = 0.0728 N/m, gamma = 1.4
+
+8. PINN ARCHITECTURE
+   Input: t -> Fourier features [t, sin(k*omega*t), cos(k*omega*t)] for k=1..3
+   Network: 7-dim input -> 5 hidden layers x 64 neurons (tanh) -> 1 output
+   Output: R(t) = R0 * (1 + net(features))  (ensures R(0) ≈ R0)
+
+9. SUGGESTED FIGURE CAPTIONS
+   Fig.1: Physics-Informed Neural Network architecture for solving the
+          Rayleigh-Plesset equation with multi-component loss function.
+   Fig.2: Whale Optimization Algorithm convergence curve showing
+          best fitness over 10 iterations.
+   Fig.3: Comparison of bubble radius R(t) predictions between baseline
+          PINN (equal weights) and WOA-optimized PINN against analytical solution.
+   Fig.4: Training loss component evolution for the WOA-optimized PINN,
+          showing total loss, PDE residual, initial condition losses, and data loss.
+   Fig.5: Cavitation detection results showing bubble radius trajectory,
+          cavitation number timeline, and fault classification output.
+   Fig.6: Architecture comparison (3x32, 5x64, 7x128) showing L2 error
+          and training time trade-offs.
+   Fig.7: Method comparison between WOA-PINN, PSO-PINN, and baseline PINN
+          in terms of accuracy and computational cost.
+
+10. RECOMMENDED JOURNALS
+    Primary:   Physics of Fluids (AIP)
+    Secondary: Engineering Applications of Artificial Intelligence (Elsevier)
+    Also:      Computer Methods in Applied Mechanics and Engineering (Elsevier)

@@ -1,0 +1,58 @@
+======================================================================
+  RESULTS SUMMARY: PINNs + WOA for Cavitation Fault Detection
+======================================================================
+
+TABLE 1: Experiment Results
+----------------------------------------------------------------------
+Experiment                     L2 Error        L_PDE           Detection
+----------------------------------------------------------------------
+Exp1: Baseline PINN            0.087352        3.605390e-09    N/A
+Exp2: WOA-PINN                 0.004578        3.892594e-12    N/A
+Exp3: Cavitation (A=95kPa)     0.023096        N/A             CAVITATION DETECTED
+Exp4: Normal (A=500Pa)         0.005018        N/A             NORMAL
+
+TABLE 2: Method Comparison
+----------------------------------------------------------------------
+Method          L2 Error        Time [s]
+----------------------------------------------------------------------
+Baseline        0.087352        75.8
+PSO-PINN        0.003720        368.9
+WOA-PINN        0.004578        377.3
+
+TABLE 3: Architecture Comparison
+----------------------------------------------------------------------
+Architecture    Parameters   L2 Error        Time [s]
+----------------------------------------------------------------------
+3x32            2401         0.011814        63.8
+5x64            17217        0.004578        95.6
+7x128           100225       0.003463        192.6
+
+TABLE 4: Sensitivity Analysis (Varying R0)
+----------------------------------------------------------------------
+R0 [m]          L2 Error
+----------------------------------------------------------------------
+1.0e-05         0.004523
+5.0e-05         0.004415
+1.0e-04         0.004578
+5.0e-04         0.004542
+1.0e-03         0.004582
+
+TABLE 5: WOA Optimization Results
+----------------------------------------------------------------------
+Best Weights:   [w1=11.5630, w2=26.3643, w3=45.0235, w4=34.7383, w5=22.0321]
+Search Space:   [0.1, 100.0]^5
+Population:     6 whales
+Iterations:     10
+Fitness Epochs: 100
+WOA Time:       272.7 s
+Improvement:    94.8% over baseline
+
+EXCELLENCE CRITERIA SUMMARY
+----------------------------------------------------------------------
+  C1: L2 error < 1%          -> 0.4578%          -> PASS
+  C2: L_PDE < 1e-4           -> 3.892594e-12     -> PASS
+  C3: Detection accuracy 100%-> Cav=True,Norm=True-> PASS
+  C4: WOA > 30% improvement  -> 94.8%            -> PASS
+  C5: Smooth convergence     -> No NaN, Converged -> PASS
+
+FINAL VERDICT: ALL CRITERIA MET

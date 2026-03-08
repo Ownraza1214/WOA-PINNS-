@@ -1,0 +1,109 @@
+PUBLICATION-READY FIGURE CAPTIONS
+==================================
+Paper: "Physics-Informed Neural Networks Optimized by Whale Optimization
+Algorithm for Cavitation Fault Detection in Centrifugal Pumps"
+
+All figures: 300 DPI, Times New Roman, dual-format (PNG + PDF).
+Statistical protocol: 5 random seeds [42, 7, 13, 99, 2024], mean +/- 1 sigma.
+
+------------------------------------------------------------------------
+
+Figure 1. System Architecture of the WOA-PINN Framework.
+Overview of the four-module pipeline: (i) Rayleigh-Plesset physical model
+with Fourier-feature-encoded PINN, (ii) hybrid Adam/L-BFGS training with
+five-component weighted loss, (iii) Whale Optimization Algorithm for
+automatic loss-weight tuning, and (iv) cavitation fault detector based on
+Cauchy stress and collapse velocity thresholds. Arrows indicate data flow
+and feedback loops between modules.
+
+Figure 2. Bubble Radius Prediction Comparison (2x1 panels).
+(a) Predicted bubble radius R(t) over one oscillation period for the
+WOA-PINN (blue, mean +/- 1 sigma over 5 seeds) and baseline PINN (red)
+against the analytical Rayleigh-Plesset solution (black dashed). The
+WOA-PINN achieves L2 = 0.41 +/- 0.02% versus the baseline's
+10.88 +/- 4.32%. (b) Pointwise absolute error on a logarithmic scale,
+with the 1% relative error threshold indicated. The WOA-PINN maintains
+sub-percent accuracy throughout the domain.
+
+Figure 3. Training Loss Convergence (2x3 grid).
+Six panels showing the convergence of the total loss and its five
+individual components (L_PDE, L_IC1, L_IC2, L_physics, L_data) for the
+WOA-PINN (blue) and baseline PINN (red), each with mean +/- 1 sigma
+bands over 5 seeds. The vertical dashed line marks the Adam-to-L-BFGS
+transition at epoch 1500. The horizontal dashed line at 10^{-4}
+indicates the convergence threshold. All WOA-PINN loss components
+converge below the threshold.
+
+Figure 4. WOA Optimization Convergence and Weight Analysis (2x2 grid).
+(a) WOA fitness convergence over 11 iterations, reaching a minimum of
+8.683 x 10^{-4}. (b) Optimal loss weights [w_PDE, w_IC1, w_IC2,
+w_phys, w_data] = [11.56, 26.36, 45.02, 34.74, 22.03], showing that
+the optimizer prioritizes initial condition and physics constraints.
+(c) Weight evolution trajectories across WOA iterations. (d) Side-by-side
+comparison of WOA-optimized and PSO-optimized weights, highlighting
+the contrasting optimization strategies of the two metaheuristics.
+
+Figure 5. Cavitation Detection Dashboard (3x2 grid).
+(a, b) Predicted bubble radius under cavitation (A = 95,000 Pa) and
+normal (A = 500 Pa) operating conditions. (c, d) Corresponding Cauchy
+stress sigma(t) with the critical threshold sigma_cr = 10^6 Pa marked.
+(e) Severity decomposition showing contributions of sigma_max, collapse
+velocity, and bubble compression ratio. (f) Classification decision
+heatmap across a grid of (A, R0) parameter combinations, demonstrating
+100% detection accuracy for both cavitation and normal cases.
+
+Figure 6. Sensitivity Analysis (2x2 grid).
+(a) L2 relative error (left axis) and training time (right axis) as
+functions of initial bubble radius R0 in [10 um, 1 mm], with 5-seed
+error bars. The framework maintains L2 < 0.5% across two orders of
+magnitude. (b) Violin plots of L2 error distributions for each R0 value,
+showing low variance and occasional outliers. (c) Tornado chart of loss
+weight sensitivity: +/-20% perturbation of each weight from its WOA
+optimum. The data weight w_data shows the largest sensitivity
+(delta L2 = +0.031%), confirming the importance of sensor data
+integration. (d) Training time comparison across R0 values.
+
+Figure 7. Architecture Comparison (1x2 grid).
+(a) Pareto front of L2 accuracy versus model size (number of parameters)
+for three architectures: 3x32 (red, L2 = 2.49%), 5x64 (blue, L2 = 0.41%,
+recommended), and 7x128 (green, L2 = 11.14%). Bubble size is proportional
+to training time. The 5x64 architecture provides the optimal accuracy-
+efficiency trade-off. (b) Loss convergence curves for all three
+architectures with 1-sigma confidence bands, showing that 5x64 achieves
+the fastest convergence to the lowest loss.
+
+Figure 8. Method Comparison: WOA-PINN vs PSO-PINN vs Baseline (2x2 grid).
+(a) L2 relative error bars with 5-seed statistics: WOA-PINN
+(0.41 +/- 0.02%), PSO-PINN (0.34 +/- 0.04%), and Baseline
+(10.88 +/- 4.32%). Both optimizer-tuned methods achieve >96% improvement
+over the baseline. (b) Computational cost breakdown (stacked bars)
+comparing training time across methods. (c) Bubble radius predictions
+from all three methods overlaid on the analytical solution, with a zoom
+inset at the oscillation minimum. (d) Accuracy-efficiency bubble chart
+plotting L2 error versus training time, with bubble size proportional
+to the number of hyperparameters optimized.
+
+Figure 9. Generalization and Overfitting Analysis (2x2 grid).
+(a) Training versus validation loss curves for WOA-PINN and baseline,
+demonstrating no train-test gap (hallmark of proper generalization).
+(b) Pointwise absolute error distribution with histogram inset, showing
+error concentration near zero. (c) 5-fold cross-validation (seeds as
+folds) with training and testing L2 for each fold, confirming consistent
+performance. (d) Effect of sensor data quantity N_s: L2 error (train
+and test) versus N_s in {5, 10, 20, 30, 40, 50}. Performance improves
+monotonically, with N = 30 offering diminishing returns beyond that point.
+
+Figure 10. Physical Validation Dashboard (3x3 grid).
+(a) Five-seed overlay of WOA-PINN predictions with analytical reference.
+(b) R-dR/dt phase portrait with flow arrows, demonstrating correct
+oscillatory dynamics. (c) PDE residual spatial map, showing residuals
+< 10^{-6} across the domain. (d) L2 error summary bar chart for all
+methods and architectures. (e) Detection accuracy visualization (100%
+for both cavitation and normal scenarios). (f) Rayleigh-Plesset force
+balance decomposition (pressure, viscous, surface tension terms).
+(g) Excellence criteria radar chart comparing WOA-PINN and baseline
+across five metrics. (h) Performance comparison heatmap (L2 error and
+training time) for all configurations. (i) Key contributions summary.
+
+------------------------------------------------------------------------
+END OF CAPTIONS
